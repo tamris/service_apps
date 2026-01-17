@@ -1,8 +1,13 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Load environment variables dari .env
 
 class Config:
-    SECRET_KEY = os.getenv('SECRET_KEY', 'your_secret_key')
-    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'your_jwt_secret')
-    MONGO_URI = os.getenv(
-    'MONGO_URI',
-    'mongodb+srv://sibatikgal_db_user:P8Szd2dydFmcKK8w@cluster0.0ootvqq.mongodb.net/sibatikgal?retryWrites=true&w=majority&appName=Cluster0')
+    SECRET_KEY = os.getenv('SECRET_KEY')
+    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY')
+    MONGO_URI = os.getenv('MONGO_URI')
+    
+    # Validasi: pastikan keys tidak kosong
+    if not SECRET_KEY or not JWT_SECRET_KEY:
+        raise ValueError("SECRET_KEY dan JWT_SECRET_KEY harus di-set di file .env!")
