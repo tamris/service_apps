@@ -154,7 +154,7 @@
 								<tr>
 									<th width="10%">Gambar</th>      
 									<th width="10%">Nama Motif</th>  
-									<th width="15%">Harga</th>
+									<!-- <th width="15%">Harga</th> -->
 									<th width="59%">Makna/Filosofi</th> 
 									<th width="10%">Aksi</th>
 								</tr>
@@ -172,9 +172,9 @@
 										<span style="font-weight: 600; font-size: 15px;">{{ batik.nama }}</span>
 									</td>
 
-									<td>
+									<!-- <td>
 										<span class="price-tag">{{ batik.harga }}</span>
-									</td>
+									</td> -->
 
 									<td>
 										<div class="limit-text" title="{{ batik.makna }}">
@@ -187,7 +187,7 @@
 											<a href="{{ url_for('galeri.edit', batik_id=batik.id) }}" class="btn-icon btn-edit" title="Edit">
 												<i class='bx bxs-edit'></i>
 											</a>
-											<a href="#" class="btn-icon btn-delete" title="Hapus">
+											<a href="#" onclick="deleteConfirmation(event, '{{ url_for('galeri.delete', batik_id=batik.id) }}')" class="btn-icon btn-delete" title="Hapus">
 												<i class='bx bxs-trash'></i>
 											</a>
 										</div>
@@ -227,6 +227,7 @@
 					</div>
         </main>
 		</section>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 	<script src="{{ url_for('static', filename='js/script.js') }}"></script>	
 	<script>
     // ELEMENT SELECTOR
@@ -271,6 +272,64 @@
             })
             .catch(err => console.error('Error fetching data:', err));
     }
+
+	function deleteConfirmation(event, urlRedirect) {
+        event.preventDefault(); // 1. Cegah link biar gak langsung jalan
+
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: 'btn btn-success',
+                cancelButton: 'btn btn-danger'
+            },
+            buttonsStyling: true
+        });
+
+        Swal.fire({
+            title: 'Yakin mau hapus?',
+            text: "Data yang dihapus tidak bisa dikembalikan!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3C91E6', // Warna Biru AdminHub
+            cancelButtonColor: '#DB504A', // Warna Merah AdminHub
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            background: document.body.classList.contains('dark') ? '#0C0C1E' : '#fff', // Auto Dark Mode
+            color: document.body.classList.contains('dark') ? '#fff' : '#000' // Auto Text Color
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // 2. Kalau user klik "Ya", baru kita arahkan ke URL Hapus
+                window.location.href = urlRedirect;
+            }
+        });
+    }
 	</script>
+	{% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            {% for m in messages %}
+                {% if m is iterable and m is not string and m|length == 2 %}
+                    {% set category = m[0] %}
+                    {% set text = m[1] %}
+                {% else %}
+                    {% set category = 'success' %}
+                    {% set text = m %}
+                {% endif %}
+
+				<script>
+					const msgCategory = {{ category | tojson }};
+					const rawText = {{ text | tojson }};
+					const displayText = typeof rawText === 'string'
+						? rawText
+						: (rawText && (rawText.message || rawText.text)) || JSON.stringify(rawText);
+					Swal.fire({
+						title: msgCategory === 'success' ? 'Berhasil!' : 'Info',
+						text: displayText,
+						icon: msgCategory,
+						confirmButtonColor: '#3C91E6',
+						confirmButtonText: 'Oke Siap'
+					});
+				</script>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 </body>
 </html>

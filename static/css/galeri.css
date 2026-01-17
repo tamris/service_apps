@@ -381,3 +381,77 @@ body.dark .btn-delete { color: #ff8782; } /* Merah lebih terang dikit */
         color: var(--light);
         border-color: #555;
     }
+
+
+
+    /* --- RESPONSIVE TABLE FIX --- */
+
+/* 1. Bikin container tabel bisa di-scroll ke samping */
+.table-data .order {
+    overflow-x: auto !important; /* Wajib ada biar muncul scrollbar bawah */
+    -webkit-overflow-scrolling: touch; /* Biar licin pas discroll di HP */
+    padding-bottom: 10px; /* Kasih jarak biar scrollbar gak nempel tabel */
+}
+
+/* 2. Paksa Tabel punya 'Harga Diri' (Lebar Minimal) */
+/* Ini mencegah tabel jadi gepeng. Kalau layar sempit, dia bakal scroll. */
+.table-data .order table {
+    width: 100%;
+    min-width: 1000px; /* <-- INI KUNCINYA. Total lebar tabel minimal 1000px */
+    border-collapse: collapse;
+}
+
+/* 3. Atur lebar minimal per-kolom biar teksnya gak kejepit */
+
+/* Kolom Gambar (ke-1) */
+.table-data .order table th:nth-child(1),
+.table-data .order table td:nth-child(1) {
+    width: 100px;
+    min-width: 100px;
+}
+
+/* Kolom Nama (ke-2) & Harga (ke-3) */
+.table-data .order table th:nth-child(2),
+.table-data .order table td:nth-child(2),
+.table-data .order table th:nth-child(3),
+.table-data .order table td:nth-child(3) {
+    min-width: 150px;
+}
+
+/* Kolom Makna (ke-4) - Ini yang paling butuh ruang */
+.table-data .order table th:nth-child(4),
+.table-data .order table td:nth-child(4) {
+    min-width: 350px; /* Kasih lebar minimal 350px biar enak dibaca */
+    white-space: normal; /* Pastikan teks bisa turun baris */
+}
+
+/* Kolom Aksi (Terakhir) */
+.table-data .order table th:last-child,
+.table-data .order table td:last-child {
+    min-width: 100px;
+    text-align: center;
+}
+
+/* --- BONUS: PERCANTIK SCROLLBAR (Opsional) --- */
+/* Biar scrollbar bawahnya gak kotak jelek, kita bikin tipis & estetik */
+.table-data .order::-webkit-scrollbar {
+    height: 8px; /* Tinggi scrollbar horizontal */
+}
+.table-data .order::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+    border-radius: 10px;
+}
+.table-data .order::-webkit-scrollbar-thumb {
+    background: #ccc; 
+    border-radius: 10px;
+}
+.table-data .order::-webkit-scrollbar-thumb:hover {
+    background: #aaa; 
+}
+/* Support Dark Mode buat Scrollbar */
+body.dark .table-data .order::-webkit-scrollbar-track {
+    background: #0C0C1E;
+}
+body.dark .table-data .order::-webkit-scrollbar-thumb {
+    background: #333;
+}

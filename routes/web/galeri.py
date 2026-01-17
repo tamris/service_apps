@@ -1,5 +1,5 @@
 import math
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 
 # Bikin Blueprint khusus galeri
 galeri_bp = Blueprint('galeri', __name__)
@@ -75,7 +75,7 @@ antar sesama dalam keluarga maupun masyarakat.""",
         {
             "id": 8,
             "nama": "Lereng",
-            "harga": "Rp 380.000 - Rp 520.000",
+            "harga": "Rp 380.000 - Rp 520.00",
             "makna": """Lereng berpola garis miring yang ritmis, melambangkan langkah
 maju, ketekunan, dan keteraturan. Ia mengajak pemakainya untuk
 bersikap tekun dan fokus mengejar cita-cita.""",
@@ -115,7 +115,7 @@ def index():
     # 1. Ambil Parameter
     page = request.args.get('page', 1, type=int)
     search_query = request.args.get('q', '') # Ambil kata kunci pencarian (kalau ada)
-    per_page = 10 
+    per_page = 5 
     
     # 2. Logika FILTER (Pencarian)
     if search_query:
@@ -214,3 +214,15 @@ def edit(batik_id):
     return render_template('galeri/edit.html', batik=batik_terpilih)
 
 
+
+# Route untuk menghapus data
+@galeri_bp.route('/data-batik/hapus/<int:batik_id>')
+def delete(batik_id):
+    global data_batik
+    data_batik = [item for item in data_batik if item['id'] != batik_id]
+    
+    # 1. Kirim Pesan Sukses ke Browser (Kategori: 'success')
+    # HARUS ADA 'success' di belakangnya
+    flash('Data batik berhasil dihapus!', 'success')  # ✅ Ada kategori
+    
+    return redirect(url_for('galeri.index'))
